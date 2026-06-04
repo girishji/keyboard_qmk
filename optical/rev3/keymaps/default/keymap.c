@@ -73,7 +73,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______, _______, CTRL_W_W, _______, _______, _______, _______, _______, _______, CTRL_W_O, _______, _______, _______, _______,
         _______, _______, _______, _______, _______, _______, _______, KC_LEFT, KC_DOWN, KC_UP, KC_RIGHT, _______, _______, _______, MS_WHLU,
         KC_RIGHT, KC_CAPS, _______, _______, CTRL_W_C, _______, _______, CTRL_W_N, _______, _______, _______, KC_QUESTION, KC_CAPS, MS_WHLD,
-        QK_BOOT, _______, MS_BTN3, _______, _______, _______, LED_MATRIX_TOGGLE, KC_DEL, KC_END, KC_HOME, QK_LEADER, _______, MS_WHLD, MS_WHLU
+        QK_BOOT, _______, MS_BTN3, _______, _______, _______, LED_MATRIX_TOGGLE, KC_RIGHT, KC_END, KC_HOME, QK_LEADER, _______, MS_WHLD, MS_WHLU
     )
 };
 

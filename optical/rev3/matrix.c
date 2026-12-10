@@ -46,7 +46,7 @@ void matrix_init_custom(void)
         if (pin != NO_PIN) {
             ATOMIC_BLOCK_FORCEON
             {
-                setPinInput(pin);
+                gpio_set_pin_input(pin);
             }
         }
     }
@@ -56,8 +56,8 @@ void matrix_init_custom(void)
         if (pin != NO_PIN) {
             ATOMIC_BLOCK_FORCEON
             {
-                setPinOutput(pin);
-                writePinLow(pin);
+                gpio_set_pin_output(pin);
+                gpio_write_pin_low(pin);
             }
         }
     }
@@ -93,10 +93,10 @@ uint8_t matrix_scan_custom(matrix_row_t current_matrix[])
     matrix_row_t scan_matrix[MATRIX_ROWS] = { 0 };
 
     for (uint8_t row = 0; row < ROW_COUNT; row++) {
-        writePinHigh(row_pins[row]);
+        gpio_write_pin_high(row_pins[row]);
         wait_us(WAIT_AFTER_COL_SELECT);
         uint32_t cols = (palReadPort(0) >> 7) & 0x00007fff;
-        writePinLow(row_pins[row]);
+        gpio_write_pin_low(row_pins[row]);
 
         if (cols > 0) {
             // reverse the bits read from GPIOs since column numbering is right-to-left in matrix
